@@ -1,0 +1,31 @@
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Введите ваш возраст: ");
+        int userAge = scanner.nextInt();
+
+        try {
+            UserAgeValidator.checkUserAge(userAge);
+            System.out.println("Доступ разрешен");
+        } catch (UnderageException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        } finally {
+            scanner.close();
+        }
+    }
+}
+class UnderageException extends RuntimeException {
+    public UnderageException(String message) {
+        super(message);
+    }
+}
+class UserAgeValidator {
+    private static final int MIN_AGE = 18;
+
+    public static void checkUserAge(int age) throws UnderageException {
+        if (age < MIN_AGE) {
+            throw new UnderageException("Пользователь младше 18 лет");
+        }
+    }
+}
